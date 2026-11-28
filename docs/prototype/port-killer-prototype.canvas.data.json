@@ -1,0 +1,158 @@
+{
+  "tab": "proto",
+  "toast": "已恢复示例数据（原型专用）",
+  "rows": [
+    {
+      "id": "1",
+      "port": 5173,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "node.exe",
+      "pid": 18240,
+      "addr": "127.0.0.1",
+      "risk": "normal"
+    },
+    {
+      "id": "2",
+      "port": 1420,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "port-killer.exe",
+      "pid": 22011,
+      "addr": "127.0.0.1",
+      "risk": "normal"
+    },
+    {
+      "id": "3",
+      "port": 3000,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "node.exe",
+      "pid": 15408,
+      "addr": "0.0.0.0",
+      "risk": "normal"
+    },
+    {
+      "id": "4",
+      "port": 8080,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "java.exe",
+      "pid": 9102,
+      "addr": "0.0.0.0",
+      "risk": "normal"
+    },
+    {
+      "id": "5",
+      "port": 3306,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "mysqld.exe",
+      "pid": 4410,
+      "addr": "127.0.0.1",
+      "risk": "warn"
+    },
+    {
+      "id": "6",
+      "port": 5432,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "postgres.exe",
+      "pid": 5088,
+      "addr": "127.0.0.1",
+      "risk": "warn"
+    },
+    {
+      "id": "7",
+      "port": 9222,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "chrome.exe",
+      "pid": 13044,
+      "addr": "127.0.0.1",
+      "risk": "normal"
+    },
+    {
+      "id": "8",
+      "port": 443,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "nginx.exe",
+      "pid": 6700,
+      "addr": "0.0.0.0",
+      "risk": "warn"
+    },
+    {
+      "id": "9",
+      "port": 445,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "System",
+      "pid": 4,
+      "addr": "0.0.0.0",
+      "risk": "system"
+    },
+    {
+      "id": "10",
+      "port": 135,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "svchost.exe",
+      "pid": 892,
+      "addr": "0.0.0.0",
+      "risk": "system"
+    },
+    {
+      "id": "11",
+      "port": 53,
+      "protocol": "udp",
+      "state": "listen",
+      "process": "svchost.exe",
+      "pid": 1240,
+      "addr": "127.0.0.1",
+      "risk": "system"
+    },
+    {
+      "id": "12",
+      "port": 5173,
+      "protocol": "tcp",
+      "state": "established",
+      "process": "node.exe",
+      "pid": 18240,
+      "addr": "127.0.0.1 → 127.0.0.1:51244",
+      "risk": "normal"
+    },
+    {
+      "id": "13",
+      "port": 443,
+      "protocol": "tcp",
+      "state": "established",
+      "process": "chrome.exe",
+      "pid": 13044,
+      "addr": "192.168.1.8 → 142.250.4.80",
+      "risk": "normal"
+    },
+    {
+      "id": "14",
+      "port": 8080,
+      "protocol": "tcp",
+      "state": "time_wait",
+      "process": "—",
+      "pid": 0,
+      "addr": "127.0.0.1 → 127.0.0.1:51201",
+      "risk": "normal"
+    },
+    {
+      "id": "15",
+      "port": 11434,
+      "protocol": "tcp",
+      "state": "listen",
+      "process": "ollama.exe",
+      "pid": 19021,
+      "addr": "127.0.0.1",
+      "risk": "normal"
+    }
+  ],
+  "confirm": null,
+  "auto": true
+}
