@@ -1,0 +1,81 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151c;
+  --bg-elevated: #1a1f29;
+  --bg-table: #161a22;
+  --bg-header: #1c222d;
+  --bg-hover: #222a38;
+  --bg-input: #1e2430;
+  --stroke: #2f3644;
+  --stroke-strong: #3d4658;
+  --text: #f2f4f7;
+  --text-muted: #b4bccb;
+  --accent: #4d7fe8;
+  --accent-text: #ffffff;
+  --ok: #3dce86;
+  --warn: #d9a84a;
+  --danger: #e56b6b;
+  --overlay: rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f6;
+  --bg-elevated: #ffffff;
+  --bg-table: #ffffff;
+  --bg-header: #e8ecf3;
+  --bg-hover: #e4eaf4;
+  --bg-input: #ffffff;
+  --stroke: #c9d1de;
+  --stroke-strong: #aeb8c9;
+  --text: #1a1f2b;
+  --text-muted: #4e586a;
+  --accent: #2f63d4;
+  --accent-text: #ffffff;
+  --ok: #1a8f57;
+  --warn: #9a6b10;
+  --danger: #c0392b;
+  --overlay: rgba(24, 30, 42, 0.4);
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+html {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-text);
+}
