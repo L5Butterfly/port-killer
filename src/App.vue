@@ -105,6 +105,11 @@ function pushLog(ok: boolean, text: string) {
   log.value = [{ t: clock(), ok, text }, ...log.value].slice(0, LOG_MAX);
 }
 
+function clearLog() {
+  if (log.value.length === 0) return;
+  log.value = [];
+}
+
 watch(
   log,
   (items) => {
@@ -249,16 +254,16 @@ function onRowKill(row: PortRecord) {
 
     <section class="stats">
       <div class="stat">
-        <strong>{{ listenCount }}</strong>
         <span>监听中</span>
+        <strong>{{ listenCount }}</strong>
       </div>
       <div class="stat">
-        <strong>{{ establishedCount }}</strong>
         <span>已建立</span>
+        <strong>{{ establishedCount }}</strong>
       </div>
       <div class="stat">
-        <strong>{{ processCount }}</strong>
         <span>进程</span>
+        <strong>{{ processCount }}</strong>
       </div>
       <button class="ghost" :disabled="loading" @click="refresh()">
         {{ loading ? "刷新中…" : "刷新" }}
@@ -343,7 +348,18 @@ function onRowKill(row: PortRecord) {
     </div>
 
     <section class="log">
-      <h2>最近操作</h2>
+      <div class="log-head">
+        <h2>最近操作</h2>
+        <button
+          type="button"
+          class="ghost log-clear"
+          :disabled="log.length === 0"
+          title="清除全部操作记录"
+          @click="clearLog"
+        >
+          清除
+        </button>
+      </div>
       <ul v-if="log.length">
         <li v-for="item in log" :key="item.t + item.text">
           <span class="time">{{ item.t }}</span>
@@ -431,20 +447,22 @@ h1 {
   flex-wrap: wrap;
 }
 .stat {
-  background: var(--bg-elevated);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 12px;
   border: 1px solid var(--stroke);
   border-radius: 6px;
-  padding: 8px 12px;
-  min-width: 92px;
+  background: var(--bg-elevated);
+  font-size: 12px;
 }
 .stat strong {
-  display: block;
-  font-size: 18px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 .stat span {
   color: var(--text-muted);
-  font-size: 11px;
 }
 .label {
   font-weight: 600;
@@ -558,6 +576,22 @@ tbody tr:hover {
   max-height: 120px;
   overflow: auto;
   color: var(--text);
+}
+.log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.log-head h2 {
+  margin: 0;
+}
+.log-clear {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  cursor: pointer;
 }
 .log-empty {
   text-align: left;
