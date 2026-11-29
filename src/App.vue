@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { invoke } from "./ipc";
 import ConfirmKillDialog from "./components/ConfirmKillDialog.vue";
 import ProcessDetailDialog from "./components/ProcessDetailDialog.vue";
@@ -26,9 +26,33 @@ const {
   paused,
   removePid,
 } = usePorts();
+const LOG_KEY = "port-killer.operation-log";
+const LOG_MAX = 100;
+
+function loadLog(): LogItem[] {
+  try {
+    const raw = localStorage.getItem(LOG_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item): item is LogItem =>
+          !!item &&
+          typeof item === "object" &&
+          typeof (item as LogItem).t === "string" &&
+          typeof (item as LogItem).text === "string" &&
+          typeof (item as LogItem).ok === "boolean",
+      )
+      .slice(0, LOG_MAX);
+  } catch {
+    return [];
+  }
+}
+
 const portInput = ref("");
 const toast = ref("");
-const log = ref<LogItem[]>([]);
+const log = ref<LogItem[]>(loadLog());
 const confirmTargets = ref<PortRecord[] | null>(null);
 const detailRow = ref<PortRecord | null>(null);
 const ackSystem = ref(false);
@@ -68,14 +92,30 @@ const canQuickKill = computed(() => {
 
 function clock() {
   const d = new Date();
-  return [d.getHours(), d.getMinutes(), d.getSeconds()]
+  const day = [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join("-");
+  const time = [d.getHours(), d.getMinutes(), d.getSeconds()]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
+  return `${day} ${time}`;
 }
 
 function pushLog(ok: boolean, text: string) {
-  log.value = [{ t: clock(), ok, text }, ...log.value].slice(0, 30);
+  log.value = [{ t: clock(), ok, text }, ...log.value].slice(0, LOG_MAX);
 }
+
+watch(
+  log,
+  (items) => {
+    try {
+      localStorage.setItem(LOG_KEY, JSON.stringify(items));
+    } catch {
+      /* ignore quota */
+    }
+  },
+  { deep: true },
+);
 
 function formatAddr(row: PortRecord) {
   if (row.remoteAddr && row.remotePort != null) {
@@ -228,6 +268,7 @@ function onRowKill(row: PortRecord) {
     <section class="quick">
       <span class="label">快速终结</span>
       <input
+        class="port-input"
         v-model="portInput"
         type="number"
         min="1"
@@ -260,7 +301,7 @@ function onRowKill(row: PortRecord) {
       <table>
         <thead>
           <tr>
-            <th class="num">端口</th>
+            <th>端口</th>
             <th>协议</th>
             <th>状态</th>
             <th>进程</th>
@@ -276,7 +317,7 @@ function onRowKill(row: PortRecord) {
             title="双击查看进程详情"
             @dblclick="openDetail(row)"
           >
-            <td class="num port">{{ row.localPort }}</td>
+            <td class="port">{{ row.localPort }}</td>
             <td>{{ row.protocol.toUpperCase() }}</td>
             <td>{{ STATE_LABEL[row.state] ?? row.state }}</td>
             <td :title="row.processPath ?? ''">{{ row.processName }}</td>
@@ -310,7 +351,7 @@ function onRowKill(row: PortRecord) {
           <span>{{ item.text }}</span>
         </li>
       </ul>
-      <p v-else class="muted">还没有操作记录</p>
+      <p v-else class="muted log-empty">还没有操作记录</p>
     </section>
 
     <ProcessDetailDialog
@@ -426,6 +467,10 @@ select,
   flex: 1;
   min-width: 180px;
 }
+.port-input {
+  width: 220px;
+  min-width: 220px;
+}
 .primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -510,9 +555,12 @@ tbody tr:hover {
   text-align: center;
 }
 .log {
-  max-height: 88px;
+  max-height: 120px;
   overflow: auto;
   color: var(--text);
+}
+.log-empty {
+  text-align: left;
 }
 h2 {
   margin: 0 0 4px;

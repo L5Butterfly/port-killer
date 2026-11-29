@@ -2,7 +2,7 @@
 
 本机端口占用查看与进程结束。技术栈：Tauri 2 + Vue 3 + Rust。支持 **Windows** 与 **Linux**。
 
-完整步骤（环境、调试、Windows / Linux 打包、常见问题）见 **[docs/DEV.md](docs/DEV.md)**。
+技术栈、环境安装、调试与打包总览见 **[技术栈文档.md](技术栈文档.md)**。逐步命令也可对照 **[docs/DEV.md](docs/DEV.md)**。
 
 ## 快速开始（调试）
 
