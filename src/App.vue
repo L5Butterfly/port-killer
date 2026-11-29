@@ -273,7 +273,6 @@ function onRowKill(row: PortRecord) {
           <tr
             v-for="row in filtered"
             :key="row.id"
-            :data-risk="row.risk"
             title="双击查看进程详情"
             @dblclick="openDetail(row)"
           >
@@ -496,12 +495,6 @@ tbody tr:hover {
   max-width: 280px;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-tr[data-risk="system"] td:first-child {
-  border-left: 3px solid var(--danger);
-}
-tr[data-risk="warn"] td:first-child {
-  border-left: 3px solid var(--warn);
 }
 .act {
   text-align: right;

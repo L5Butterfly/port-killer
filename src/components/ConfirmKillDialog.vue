@@ -51,8 +51,8 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
     <div class="dialog" role="dialog" aria-modal="true">
       <div class="head">
         <h2>确认结束进程</h2>
-        <span class="tag" :data-risk="risk">
-          {{ risk === "system" ? "系统保护" : risk === "warn" ? "需确认" : "普通" }}
+        <span v-if="risk !== 'normal'" class="tag" :data-risk="risk">
+          {{ risk === "system" ? "系统保护" : "需确认" }}
         </span>
       </div>
       <p class="body">

@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { invoke } from "../ipc";
 import type { PortRecord, ProcessDetail } from "../types/port";
-import { RISK_LABEL, STATE_LABEL } from "../types/port";
+import { STATE_LABEL } from "../types/port";
 
 const props = defineProps<{
   row: PortRecord;
@@ -47,7 +47,6 @@ function buildCopyText() {
     `进程: ${props.row.processName}`,
     `PID: ${props.row.pid || "—"}`,
     `端口: ${props.row.localPort}`,
-    `风险: ${RISK_LABEL[props.row.risk]}`,
     `协议 / 状态: ${props.row.protocol.toUpperCase()} · ${STATE_LABEL[props.row.state] ?? props.row.state}`,
     `本地 / 对端: ${formatAddr(props.row)}`,
     `程序路径: ${dash(d?.exePath || props.row.processPath)}`,
@@ -146,7 +145,6 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
           <h2>{{ row.processName }}</h2>
           <p>PID {{ row.pid || "—" }} · 端口 {{ row.localPort }}</p>
         </div>
-        <span class="tag" :data-risk="row.risk">{{ RISK_LABEL[row.risk] }}</span>
       </div>
 
       <p v-if="loading" class="muted">正在读取进程信息…</p>
@@ -250,22 +248,6 @@ h2 {
   margin: 4px 0 0;
   color: var(--text-muted);
   font-size: 12px;
-}
-.tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--stroke-strong);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.tag[data-risk="warn"] {
-  color: var(--warn);
-  border-color: var(--warn);
-}
-.tag[data-risk="system"] {
-  color: var(--danger);
-  border-color: var(--danger);
 }
 .muted {
   color: var(--text-muted);
